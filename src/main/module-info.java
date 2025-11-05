@@ -6,7 +6,7 @@
  * <a href="https://jenkov.com/tutorials/java/modules.html"><i>Java Modules</i></a>.
  * </p><p>
  * {@code module-info.java} indicates a <i>modular</i> Java project. It includes
- * the module name: {@link se1_play}, external modules required by this module and
+ * the module name: {@link se1.play}, external modules required by this module and
  * packages exported to other modules. Opening a package makes it accessible to
  * tools such as JUnit test runners. Javadoc requires packages open or exported.
  * </p><p>
@@ -30,5 +30,5 @@ module se1.play {
     /*
      * External module required by this module (JUnit-5 module for JUnit testing).
      */
-    // requires org.junit.jupiter.api;
+    requires org.junit.jupiter.api;
 }
