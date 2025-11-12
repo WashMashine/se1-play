@@ -1,7 +1,6 @@
 package numbers;
 
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 final class NumbersImpl implements Numbers {
     private NumbersImpl() {} // private constructor
@@ -129,7 +128,38 @@ final class NumbersImpl implements Numbers {
 
     @Override
     public Set<Set<Integer>> findAllSums(int[] numbers, int sum) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAllSums'");
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+
+        Set<Set<Integer>> results = new HashSet<>();
+        if (numbers.length == 0) return results;
+
+        int[] sorted = Arrays.copyOf(numbers, numbers.length);
+        Arrays.sort(sorted);
+
+        int n = sorted.length;
+
+        // go through all possible subsets (e.g.: 2^3 = 8 different sets for n=3)
+        for (int mask = 1; mask < (int)Math.pow(2, n); mask++) {
+            int total = 0;
+            for (int i = 0; i < n; i++) {
+                if ((mask & (int) Math.pow(2, i)) != 0) {
+                    total += sorted[i];
+                }
+            }
+
+            if (total == sum) {
+                Set<Integer> combination = new HashSet<>();
+                for (int i = 0; i < n; i++) {
+                    if ((mask & (int) Math.pow(2, i)) != 0) {
+                        combination.add(sorted[i]);
+                    }
+                }
+                results.add(combination);
+            }
+        }
+
+        return results;
     }
 }
