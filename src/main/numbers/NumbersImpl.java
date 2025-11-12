@@ -90,8 +90,20 @@ final class NumbersImpl implements Numbers {
 
     @Override
     public List<Integer> findAll(int[] numbers, int x) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+
+        List<Integer> result = new java.util.ArrayList<>();
+
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == x) {
+                result.add(i);
+            }
+        }
+
+        // not found
+        return result;
     }
 
     @Override
