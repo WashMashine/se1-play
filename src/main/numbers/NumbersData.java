@@ -28,7 +28,7 @@ class NumbersData extends HashMap<String, List<Integer>> {
     static final List<Integer> numb_2 = Arrays.asList(   // 24 numbers
         371,  682,  446,  754,  205,  972,  600,  163,  541,  672,
          27,  170,  226,    7,  190,  639,   87,  773,  651,  370,
-        125,  774,  903,  636//,225,  463,  286,  569,  384,    9,
+        125,  774,  903,  636,225,  463,  286,  569,  384,    9
     ); // add more numbers to find more solutions
 
     /*

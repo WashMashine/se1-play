@@ -127,39 +127,83 @@ final class NumbersImpl implements Numbers {
     }
 
     @Override
-    public Set<Set<Integer>> findAllSums(int[] numbers, int sum) {
-        if (numbers == null) {
-            throw new IllegalArgumentException("illegal argument: null");
-        }
-
-        Set<Set<Integer>> results = new HashSet<>();
-        if (numbers.length == 0) return results;
-
-        int[] sorted = Arrays.copyOf(numbers, numbers.length);
-        Arrays.sort(sorted);
-
-        int n = sorted.length;
-
-        // go through all possible subsets (e.g.: 2^3 = 8 different sets for n=3)
-        for (int mask = 1; mask < (int)Math.pow(2, n); mask++) {
-            int total = 0;
-            for (int i = 0; i < n; i++) {
-                if ((mask & (int) Math.pow(2, i)) != 0) {
-                    total += sorted[i];
-                }
-            }
-
-            if (total == sum) {
-                Set<Integer> combination = new HashSet<>();
-                for (int i = 0; i < n; i++) {
-                    if ((mask & (int) Math.pow(2, i)) != 0) {
-                        combination.add(sorted[i]);
-                    }
-                }
-                results.add(combination);
-            }
-        }
-
-        return results;
+public Set<Set<Integer>> findAllSums(int[] numbers, int target) {
+    if (numbers == null) {
+        throw new IllegalArgumentException("illegal argument: null");
     }
+
+    Set<Set<Integer>> results = new HashSet<>();
+    if (numbers.length == 0) return results;
+
+    // 1) sort so we can prune early and generate combos in ascending order
+    int[] a = Arrays.copyOf(numbers, numbers.length);
+    Arrays.sort(a);
+
+    // 2) iterative backtracking (no recursion)
+    int n = a.length;
+    int[] idx = new int[n];       // idx[depth] = index chosen at that depth
+    int depth = -1;               // -1 means empty current path
+    int start = 0;                // next index to try at current depth
+    int currSum = 0;              // sum of current path
+    List<Integer> combo = new ArrayList<>();
+
+    while (true) {
+        boolean descended = false;
+
+        // try extending current combo
+        for (int i = start; i < n; i++) {
+            // skip duplicates at the same depth
+            if (i > start && a[i] == a[i - 1]) continue;
+
+            int next = a[i];
+
+            // prune: since a[] is sorted, anything beyond i would be >= next
+            if (currSum + next > target) break;
+
+            // choose a[i]
+            depth++;
+            idx[depth] = i;
+            currSum += next;
+            combo.add(next);
+
+            if (currSum == target) {
+                // use LinkedHashSet so element order inside each combo is stable (ascending)
+                results.add(new LinkedHashSet<>(combo));
+
+                // backtrack the last choice immediately and continue trying siblings
+                currSum -= next;
+                combo.remove(combo.size() - 1);
+                depth--;
+
+                start = i + 1;
+                while (start < n && a[start] == a[start - 1]) start++;
+                // stay at same depth, keep the for-loop running
+            } else {
+                // go one level deeper next iteration
+                start = i + 1;
+                descended = true;
+            }
+
+            if (descended) break; // break for-loop to dive deeper
+        }
+
+        if (descended) continue;
+
+        // no more extensions at this depth -> pop/backtrack
+        if (depth < 0) break; // fully done
+
+        int poppedIndex = idx[depth];
+        int poppedVal = a[poppedIndex];
+        currSum -= poppedVal;
+        combo.remove(combo.size() - 1);
+        depth--;
+
+        // resume at sibling after popped index, skipping duplicates at this depth
+        start = poppedIndex + 1;
+        while (start < n && a[start] == a[start - 1]) start++;
+    }
+
+    return results;
+}
+
 }
