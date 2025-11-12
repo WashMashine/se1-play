@@ -58,8 +58,18 @@ final class NumbersImpl implements Numbers {
 
     @Override
     public int findFirst(int[] numbers, int x) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findFirst'");
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == x) {
+                return i;
+            }
+        }
+
+        // not found
+        return -1;
     }
 
     @Override
