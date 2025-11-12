@@ -102,14 +102,29 @@ final class NumbersImpl implements Numbers {
             }
         }
 
-        // not found
         return result;
     }
 
     @Override
     public Set<Pair> findSums(int[] numbers, int sum) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findSums'");
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+
+        int[] sorted = java.util.Arrays.copyOf(numbers, numbers.length);
+        java.util.Arrays.sort(sorted);
+
+        Set<Pair> result = new java.util.HashSet<>();
+
+        for (int i = 0; i < sorted.length; i++) {
+            for(int j = i + 1; j < sorted.length; j++) {
+                if (sorted[i] + sorted[j] == sum) {
+                    result.add(new Pair(sorted[i], sorted[j]));
+                }
+            }
+        }
+
+        return result;
     }
 
     @Override
