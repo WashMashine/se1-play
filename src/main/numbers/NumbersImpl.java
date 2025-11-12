@@ -39,8 +39,21 @@ final class NumbersImpl implements Numbers {
 
     @Override
     public long sum_recursive(int[] numbers, int i) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'sum_recursive'");
+        if( numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        if(numbers.length == 0) {
+            return 0L;
+        }
+        if (i < 0 || i >= numbers.length) {
+            throw new IllegalArgumentException("illegal argument: index out of bounds");
+        }
+
+        long sum = 0;
+        for (int j = i; j < numbers.length; j++) {
+            sum += numbers[j];
+        }
+        return sum;
     }
 
     @Override
