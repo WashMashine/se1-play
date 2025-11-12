@@ -74,8 +74,18 @@ final class NumbersImpl implements Numbers {
 
     @Override
     public int findLast(int[] numbers, int x) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findLast'");
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+
+        for (int i = numbers.length - 1; i >= 0; i--) {
+            if (numbers[i] == x) {
+                return i;
+            }
+        }
+
+        // not found
+        return -1;
     }
 
     @Override
