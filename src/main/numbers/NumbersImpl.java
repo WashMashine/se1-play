@@ -1,0 +1,75 @@
+package numbers;
+
+import java.util.List;
+import java.util.Set;
+
+final class NumbersImpl implements Numbers {
+    private NumbersImpl() {} // private constructor
+
+    // Lazy holder class
+    private static final class Holder {
+        static final Numbers INSTANCE = new NumbersImpl();
+    }
+
+    static Numbers getInstance() {
+        return Holder.INSTANCE;
+    }
+
+    @Override
+    public long sum(int[] numbers) {
+        if (numbers == null) return 0L;
+        long sum = 0L;
+        for (int n : numbers) sum += n;
+        return sum;
+    }
+
+    @Override
+    public long sum_positive_even_numbers(int[] numbers) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("illegal argument: null");
+        }
+        long sum = 0L;
+        for (int n : numbers) {
+            if (n >= 0 && n % 2 == 0) {
+                sum += n;
+            }
+        }
+        return sum;
+    }
+
+    @Override
+    public long sum_recursive(int[] numbers, int i) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'sum_recursive'");
+    }
+
+    @Override
+    public int findFirst(int[] numbers, int x) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findFirst'");
+    }
+
+    @Override
+    public int findLast(int[] numbers, int x) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findLast'");
+    }
+
+    @Override
+    public List<Integer> findAll(int[] numbers, int x) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+    }
+
+    @Override
+    public Set<Pair> findSums(int[] numbers, int sum) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findSums'");
+    }
+
+    @Override
+    public Set<Set<Integer>> findAllSums(int[] numbers, int sum) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAllSums'");
+    }
+}
